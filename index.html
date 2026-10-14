@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Campus Helpdesk</title>
+    <link rel="stylesheet" href="./desk.css">
+    <script type="module" src="./desk.js"></script>
+</head>
+<body>
+    <a class="skip-link" href="#main">Skip to inbox</a>
+    <header class="masthead">
+        <div class="brand">
+            <span class="brand-icon" aria-hidden="true">CD</span>
+            <span>Campus Helpdesk</span>
+        </div>
+        <nav aria-label="Desk pages">
+            <button type="button" id="inbox-nav" aria-current="page">Inbox</button>
+            <button type="button" id="queue-nav">Task queue <span id="queue-count">0</span></button>
+        </nav>
+        <button type="button" id="paste-open" class="button button-primary">Paste message</button>
+    </header>
+
+    <main id="main">
+        <div id="alert" class="alert" hidden role="status"></div>
+        <section id="inbox" aria-labelledby="inbox-title">
+            <div class="page-head">
+                <div>
+                    <h1 id="inbox-title">Inbox</h1>
+                    <p class="muted" id="inbox-count">Loading messages…</p>
+                </div>
+                <div class="filters" aria-label="Filter messages">
+                    <label class="search-label">Search
+                        <input type="search" id="query" placeholder="Name or message">
+                    </label>
+                    <label>Category
+                        <select id="category-filter">
+                            <option value="">All categories</option>
+                        </select>
+                    </label>
+                    <label>Priority
+                        <select id="priority-filter">
+                            <option value="">All priorities</option>
+                            <option value="high">High</option>
+                            <option value="medium">Medium</option>
+                            <option value="low">Low</option>
+                        </select>
+                    </label>
+                </div>
+            </div>
+
+            <div class="workspace">
+                <div class="message-list" aria-label="Messages" id="message-list"></div>
+                <article class="reader" id="reader" aria-label="Selected message">
+                    <p class="muted">Select a message to read it.</p>
+                </article>
+            </div>
+        </section>
+
+        <section id="queue" aria-labelledby="queue-title" hidden>
+            <div class="page-head">
+                <div>
+                    <h1 id="queue-title">Task queue</h1>
+                    <p class="muted" id="task-count">0 tasks</p>
+                </div>
+            </div>
+            <div class="queue-list" id="task-list"></div>
+        </section>
+    </main>
+
+    <dialog id="paste-dialog" aria-labelledby="paste-title">
+        <form id="paste-form">
+            <h2 id="paste-title">Add a message</h2>
+            <label>Sender
+                <input name="sender" required maxlength="80" placeholder="Name from the message">
+            </label>
+            <label>Sent by
+                <select name="role">
+                    <option>Student</option>
+                    <option>Staff</option>
+                </select>
+            </label>
+            <label>Message
+                <textarea name="text" rows="6" required maxlength="2400"></textarea>
+            </label>
+            <p id="paste-error" role="alert" class="field-error" hidden></p>
+            <div class="dialog-actions">
+                <button type="button" id="paste-cancel" class="button">Cancel</button>
+                <button type="submit" class="button button-primary">Add to inbox</button>
+            </div>
+        </form>
+    </dialog>
+
+    <noscript>This page needs JavaScript to show the messages and task list.</noscript>
+</body>
+</html>
