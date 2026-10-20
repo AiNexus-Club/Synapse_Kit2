@@ -2,3 +2,4 @@
 
 - 2026-10-05 — I started a list after my shift. We needed the original text on screen because people put the room number in the middle.
 - 2026-10-12 — I tried showing the entire message in every row. It took forever to scroll so I kept a preview and moved the rest to the side.
+- 2026-10-20 — “not urgent” in M04 and the urgent care form in M07 get High. The lab fire alarm in M05 and the missing hall ticket in M09 get Low. I don't get why the list feels so backwards.
