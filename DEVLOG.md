@@ -6,3 +6,4 @@
 - 2026-10-28 — I made tasks from M01, M02 and M03. Same room and time, but I ended up with three tasks.
 - 2026-10-30 — M08 goes under Other. I pasted the wording into the desk chat and the first person who read it knew it was a connection problem.
 - 2026-11-07 — I wanted something smarter than the keyword list. I didn't want to pay for a service just to try the page.
+- 2026-11-13 — I left the queue as a list for now. At the desk we still decide on paper who should take each one.
