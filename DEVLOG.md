@@ -1,9 +1,7 @@
 # Meghna's notes
 
-- 2026-10-05 — I started a list after my shift. We needed the original text on screen because people put the room number in the middle.
-- 2026-10-12 — I tried showing the entire message in every row. It took forever to scroll so I kept a preview and moved the rest to the side.
-- 2026-10-20 — “not urgent” in M04 and the urgent care form in M07 get High. The lab fire alarm in M05 and the missing hall ticket in M09 get Low. I don't get why the list feels so backwards.
-- 2026-10-28 — I made tasks from M01, M02 and M03. Same room and time, but I ended up with three tasks.
-- 2026-10-30 — M08 goes under Other. I pasted the wording into the desk chat and the first person who read it knew it was a connection problem.
-- 2026-11-07 — I wanted something smarter than the keyword list. I didn't want to pay for a service just to try the page.
-- 2026-11-13 — I left the queue as a list for now. At the desk we still decide on paper who should take each one.
+- Kept the original report beside the review fields. People put room numbers anywhere, especially when they write from their phone.
+- Aman and Sara can try the portal now. We still log calls and walk-ins from the desk.
+- Facilities asked for a line that says what to check. The assignment now has a handoff next to the team name.
+- M04 says “not urgent” and the draft comes back High. The Hinglish message about students getting sick in M17 comes back Low. I still read every report before assigning it.
+- The first line of the report often comes back as the whole handoff. The next shift needs an action and a location when we have one.

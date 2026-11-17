@@ -1,7 +1,5 @@
-# If I get another evening for this
+# Desk backlog
 
-- A way to tidy repeat complaints from one corridor.
-- A quick reply the desk can edit before sending.
-- Let the evening shift see who took which task.
-- Make sense of messages that jump between Hindi and English.
-- Something to help with the rush before exams.
+- Keep the room number and timing when shortening a handoff.
+- Try the draft with messages that switch between Hindi and English.
+- Figure out how to flag repeat reports from the same room without mixing up incidents from different rooms.

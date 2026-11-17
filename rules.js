@@ -1,5 +1,3 @@
-import { classifyMessage as suggest } from "./ai.js";
-
 export const categories = {
     network: { label: "Network", words: ["wifi", "wi-fi", "internet", "ethernet", "router"] },
     residence: { label: "Hostel & Mess", words: ["hostel", "mess", "warden", "laundry", "lift"] },
@@ -49,8 +47,3 @@ export function priorityFor(text) {
 
     return "low";
 }
-
-export function triage(text) {
-    return suggest(text) ?? { category: categoryFor(text), priority: priorityFor(text) };
-}
-

@@ -1,4 +1,4 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="utf-8">
@@ -8,89 +8,74 @@
     <script type="module" src="./desk.js"></script>
 </head>
 <body>
-    <a class="skip-link" href="#main">Skip to inbox</a>
-    <header class="masthead">
-        <div class="brand">
-            <span class="brand-icon" aria-hidden="true">CD</span>
-            <span>Campus Helpdesk</span>
+    <a class="skip" href="#main">Skip to workspace</a>
+    <section id="signin" class="signin" aria-labelledby="signin-title">
+        <div class="signin-story">
+            <div class="brand"><span aria-hidden="true">CH</span> Campus Helpdesk</div>
+            <div>
+                <h1 id="signin-title">Student Services Helpdesk</h1>
+                <p>Students can report problems with hostels, labs, fees, exams, and campus Wi-Fi. Desk staff review requests and pass them to the campus team on duty.</p>
+            </div>
+            <p class="local-label">Local demo · Sample requests only</p>
         </div>
-        <nav aria-label="Desk pages">
-            <button type="button" id="inbox-nav" aria-current="page">Inbox</button>
-            <button type="button" id="queue-nav">Task queue <span id="queue-count">0</span></button>
-        </nav>
-        <button type="button" id="paste-open" class="button button-primary">Paste message</button>
-    </header>
+        <form id="signin-form" class="signin-form">
+            <h2>Choose a demo account</h2>
+            <label>Account <select name="account" id="account-picker"></select></label>
+            <button class="primary" type="submit">Sign in</button>
+        </form>
+    </section>
 
-    <main id="main">
-        <div id="alert" class="alert" hidden role="status"></div>
-        <section id="inbox" aria-labelledby="inbox-title">
-            <div class="page-head">
+    <div id="workspace" class="shell" hidden>
+        <aside class="rail">
+            <div class="brand"><span aria-hidden="true">CH</span> Campus Helpdesk</div>
+            <nav aria-label="Workspace">
+                <button id="requests-nav" type="button" aria-current="page">Requests</button>
+                <button id="intake-nav" type="button">New request</button>
+            </nav>
+            <div class="session">
+                <div><strong id="account-name"></strong><small id="account-role"></small></div>
+                <button id="signout" type="button">Sign out</button>
+            </div>
+        </aside>
+
+        <main id="main">
+            <header class="page-head">
                 <div>
-                    <h1 id="inbox-title">Inbox</h1>
-                    <p class="muted" id="inbox-count">Loading messages…</p>
+                    <h1 id="page-title">Requests</h1>
+                    <p id="page-description"></p>
                 </div>
-                <div class="filters" aria-label="Filter messages">
-                    <label class="search-label">Search
-                        <input type="search" id="query" placeholder="Name or message">
-                    </label>
-                    <label>Category
-                        <select id="category-filter">
-                            <option value="">All categories</option>
-                        </select>
-                    </label>
-                    <label>Priority
-                        <select id="priority-filter">
-                            <option value="">All priorities</option>
-                            <option value="high">High</option>
-                            <option value="medium">Medium</option>
-                            <option value="low">Low</option>
-                        </select>
-                    </label>
-                </div>
+                <button id="new-request" type="button" class="primary">New request</button>
+            </header>
+            <p id="notice" class="notice" role="status"></p>
+            <section class="filters" aria-label="Filter requests">
+                <label>Search <input id="query" type="search" placeholder="Request, message or reference"></label>
+                <label>Status <select id="status-filter"></select></label>
+                <label id="priority-field">Priority <select id="priority-filter"></select></label>
+            </section>
+            <div class="desk-grid">
+                <section class="requests" aria-label="Requests">
+                    <p id="request-count" class="count"></p>
+                    <div id="request-list" class="request-list"></div>
+                </section>
+                <article id="ticket" class="ticket" aria-label="Selected request"></article>
             </div>
+        </main>
+    </div>
 
-            <div class="workspace">
-                <div class="message-list" aria-label="Messages" id="message-list"></div>
-                <article class="reader" id="reader" aria-label="Selected message">
-                    <p class="muted">Select a message to read it.</p>
-                </article>
+    <dialog id="intake" aria-labelledby="intake-title">
+        <form id="intake-form">
+            <div class="dialog-head">
+                <h2 id="intake-title">New request</h2>
+                <button type="button" id="close-intake" aria-label="Close new request">×</button>
             </div>
-        </section>
-
-        <section id="queue" aria-labelledby="queue-title" hidden>
-            <div class="page-head">
-                <div>
-                    <h1 id="queue-title">Task queue</h1>
-                    <p class="muted" id="task-count">0 tasks</p>
-                </div>
-            </div>
-            <div class="queue-list" id="task-list"></div>
-        </section>
-    </main>
-
-    <dialog id="paste-dialog" aria-labelledby="paste-title">
-        <form id="paste-form">
-            <h2 id="paste-title">Paste a message</h2>
-            <label>Sender
-                <input name="sender" required maxlength="80" placeholder="Name from the message">
-            </label>
-            <label>Sent by
-                <select name="role">
-                    <option>Student</option>
-                    <option>Staff</option>
-                </select>
-            </label>
-            <label>Message
-                <textarea name="text" rows="6" required maxlength="2400"></textarea>
-            </label>
-            <p id="paste-error" role="alert" class="field-error" hidden></p>
-            <div class="dialog-actions">
-                <button type="button" id="paste-cancel" class="button">Cancel</button>
-                <button type="submit" class="button button-primary">Add to inbox</button>
-            </div>
+            <label id="reporter-field">Student name <input name="reporter" maxlength="80"></label>
+            <label>Subject <input name="subject" maxlength="100" placeholder="e.g. Wi-Fi down in room 217" required></label>
+            <label>Where did this happen? <input name="location" maxlength="120" placeholder="Building or room, if applicable"></label>
+            <label>What happened? <textarea name="message" rows="5" maxlength="2400" required></textarea></label>
+            <p id="intake-error" class="error" role="alert"></p>
+            <div class="button-row"><button class="primary" id="submit-intake" type="submit">Submit request</button></div>
         </form>
     </dialog>
-
-    <noscript>This page needs JavaScript to show the messages and task list.</noscript>
+    <noscript>This local workspace needs JavaScript.</noscript>
 </body>
 </html>

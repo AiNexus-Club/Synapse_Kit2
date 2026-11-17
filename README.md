@@ -1,13 +1,15 @@
-# Campus Helpdesk Triage
+# Campus Helpdesk
 
-The desk gets room numbers, screenshots and questions in the same thread. I put the text messages in one inbox so whoever is on duty can read them and make a task to follow up.
-
-From this folder run:
+Run this from the project folder.
 
 ```sh
 python -m http.server 8000 --bind 127.0.0.1
 ```
 
-Open http://127.0.0.1:8000/. The sample messages load from `data/messages.json`. Use **Paste message** to bring in a new one, and **Make task** to send it to the task queue. Messages you paste and tasks you make stay in this browser.
+Open http://127.0.0.1:8000/.
 
-There are some odd results I still need to look at. See [DEVLOG.md](DEVLOG.md).
+- Sign in as Aman or Sara to report a problem and check the desk's response.
+- Sign in as Meghna to log a message on someone's behalf or work the requests list. Set the category and priority, pick a team, write a handoff, and set the status to Assigned. Save the triage. Replies are sent separately through the request.
+- The demo account picker switches roles for the walkthrough. Sample requests load from `data/messages.json`, and new requests and updates are saved in this browser.
+
+Read [START-HERE.md](START-HERE.md) for the assignment. Meghna keeps her shift notes in [DEVLOG.md](DEVLOG.md).
